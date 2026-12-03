@@ -1,0 +1,17 @@
+Pourquoi un compteur : Un compteur mesure en continu ce qui se produit pendant 
+l'exécution sans interrompre le programme, ce qui permet d'observer des anomalies 
+ponctuelles ou progressives dans leur contexte réel. À l'inverse, une assertion 
+arrête net l'exécution dès qu'une condition échoue, ce qui coupe une session de jeu ou 
+masque des cas qui ne se déclenchent que dans certaines scènes.
+
+Ce que fait un jeu livre : Dans une version livrée aux joueurs, on évite d'interrompre 
+la partie ou d'afficher une console de débogage technique, tout en gardant une visibilité 
+directe sur l'état du rendu. Traduire les métriques en barres visuelles dans l'interface 
+et en signal d'alerte permet de repérer un problème de rendu ou de budget immédiatement 
+à l'écran.
+
+Pourquoi une barre minimale : Dans le scénario B, un seul objet est refusé (1) face 
+à une échelle maximale de 94 et une largeur maximale de 60 : la division entière 
+1 * 60 / 94 donnerait 0, ce qui effacerait visuellement la barre. Imposer une 
+longueur minimale de 1 pour toute valeur non nulle garantit que ce refus unique reste 
+visible à l'écran et appuie l'affichage de ALERTE OUI.
