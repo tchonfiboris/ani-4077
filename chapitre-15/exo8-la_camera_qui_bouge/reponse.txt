@@ -1,0 +1,18 @@
+Pourquoi l'interface reste :
+Les elements d'interface sont ancres a l'ecran et non a la scene : barres de vie, 
+jauges ou compteurs doivent rester lisibles et fixes quand le joueur se deplace ou 
+zoome. Appliquer la camera a l'interface ferait glisser ou sortir de l'ecran des 
+nformations qui appartiennent a l'affichage.
+
+Ou vit la camera :
+La camera vit dans la passe ou la couche de rendu du monde, en amont de la transformation 
+des objets de scene. Elle ne doit pas vivre dans l'interface graphique, qui ne suit pas 
+le deplacement de la camera, ni dans chaque objet individuel, car cela dupliquerait 
+l'etat de vue et risquerait de desynchroniser les objets ou d'appliquer plusieurs fois 
+le mouvement.
+
+Ce que l'elimination economise :
+Ecarter les objets hors du champ de vision evite de soumettre, transformer, ombrer et 
+rastériser des geometries invisibles. On economise ainsi du temps de calcul cote processeur 
+et cote carte graphique, surtout lorsque la camera avance ou que la scene contient de 
+nombreux elements hors cadre.
