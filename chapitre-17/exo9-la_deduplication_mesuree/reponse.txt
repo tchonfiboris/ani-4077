@@ -1,0 +1,27 @@
+Mes mesures :
+En chronométrant la déduplication par recherche linéaire face à une 
+table de hachage (par exemple sur d = 10, d = 40 et d = 80 avec std::chrono), 
+les temps restent très proches et quasi instantanés pour d = 10 
+(quelques dizaines de microsecondes pour ~36 630 comparaisons linéaires 
+contre ~600 recherches hachées), puis l'écart se creuse nettement à d = 40 
+(~8,07 millions de comparaisons linéaires) et devient très marqué à d = 80 
+(~126,14 millions de comparaisons linéaires, rapport 3284), où la recherche 
+linéaire coûte plusieurs dizaines de millisecondes alors que la table de hachage 
+reste de l'ordre de la milliseconde.
+
+Le seuil sur ma machine :
+Sur ma machine, la table de hachage devient nettement rentable autour 
+de d = 25 à d = 40 (soit environ 676 à 1 681 sommets et 3 750 à 9 600 coins, 
+pour un rapport de comparaisons dépassant plusieurs centaines), là où le coût 
+de hachage et d'allocation des seaux est largement amorti par l'économie des 
+millions de comparaisons séquentielles ; en dessous de d = 10, la différence 
+de temps est négligeable devant le bruit de mesure.
+
+Pourquoi la bibliotheque reste lineaire :
+Une recherche séquentielle dans un tableau non trié parcourt les éléments 
+existants un par un jusqu'à trouver une correspondance ou atteindre la fin 
+de la liste : chaque nouveau sommet inséré peut nécessiter jusqu'à la taille 
+courante de la liste de comparaisons, ce qui fait croître le travail total 
+en O(n * s) — soit quadratiquement en le nombre de sommets du plan — tandis 
+qu'une table de hachage accède directement au seau correspondant en temps 
+moyen constant O(1) par coin, quel que soit le nombre de sommets déjà enregistrés.

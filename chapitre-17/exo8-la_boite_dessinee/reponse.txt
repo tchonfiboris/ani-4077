@@ -1,0 +1,25 @@
+Pourquoi la boite gonfle :
+Lorsqu'on fait tourner la boîte englobante initiale puis qu'on la réaligne sur 
+les axes du monde, on englobe ses 8 coins (dont des coins vides qui ne contenaient 
+aucun sommet du modèle). À ANGLE 30 du scénario A, la boîte serrée autour des sommets 
+tournés mesure 3.598 par 4.464, alors que la boîte tournée puis réalignée atteint 4.598 
+par 4.964, soit une surface de 142 % de la boîte serrée : les coins du pavé initial 
+s'écartent en diagonale et ajoutent du vide autour du maillage.
+
+Quand la calculer :
+On calcule la boîte englobante locale une seule fois au chargement du modèle 
+(avant toute transformation) pour en déduire son centre et son facteur d'échelle 
+d'origine. En revanche, pour obtenir une boîte englobante alignée sur les axes du 
+monde (AABB) sans gonflement inutile lorsqu'un objet subit une rotation arbitraire, 
+il faut la recalculer à partir des sommets transformés ; on ne transforme les 8 
+coins de la boîte locale que si l'on accepte une enveloppe plus large mais très 
+rapide à mettre à jour.
+
+Ce que revele une boite alignee :
+Une boîte englobante alignée sur les axes du monde ne donne pas l'orientation 
+réelle ni la silhouette fine de l'objet : elle indique uniquement son encombrement 
+maximal le long de X, Y et Z dans le repère courant. Son volume et sa surface au 
+sol varient donc avec l'angle de rotation (passant par exemple de 100 % à 90 degrés 
+à 142 % à 30 degrés dans le scénario A, ou jusqu'à 187 % à 60 degrés dans le scénario B), 
+ce qui peut déclencher des tests de visibilité ou de collision larges même là où le 
+modèle est vide.
