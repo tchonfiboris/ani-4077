@@ -1,0 +1,22 @@
+La voie que je choisis :
+Je choisis de porter le réglage double face dans la description de passe 
+(ou de regrouper les lots par réglage au sein d'une passe) plutôt que de 
+multiplier les bascules d'état de commande au fil des triangles : en 
+regroupant les matériaux UNE puis DEUX comme dans l'ordre trié, on ramène 
+par exemple les bascules de 5 à 1 dans le scénario C et de 3 à 1 dans le 
+scénario A, ce qui limite les changements d'état du pipeline.
+
+Ce que coute l'autre voie :
+Multiplier les changements d'état au fil d'une liste non triée coûte des 
+bascules répétées (jusqu'à 5 bascules sur 5 triangles non nuls dans le 
+scénario C et 3 bascules dans le scénario A), avec le risque de casser 
+la cohérence des lots, de forcer des validations ou des reconfigurations 
+d'état et de faire chuter l'efficacité du regroupement des appels de dessin.
+
+Ce que l'interface ne doit pas savoir :
+L'interface du matériau ou de la scène ne doit pas connaître les détails 
+bas niveau d'OpenGL (tels que les appels spécifiques de face culling, 
+l'ordre de winding interne du pilote, l'état global courant du contexte 
+ou l'organisation des tampons/commandes matérielles) : elle exprime 
+uniquement l'intention métier du matériau (UNE ou DEUX faces), laissant 
+la couche de rendu traduire ce réglage au moment opportun.

@@ -1,0 +1,17 @@
+Ce qui ne change pas :
+La géométrie réelle de la sphère de rayon R (et donc l'ensemble des rayons qui 
+rencontrent la surface à |x| <= R ainsi que les zones BORD et VIDE au-delà) reste 
+strictement identique avec ou sans carte de normales : la perturbation n'agit 
+que sur le vecteur normal utilisé pour l'éclairage, et non sur la position des 
+points de la surface.
+
+Pourquoi le contour reste le meme :
+Un rayon intersecte ou manque la sphère selon sa position géométrique (|x| <= R, 
+R < |x| <= R + h, ou au-delà), tandis qu'une carte de normales ne modifie que 
+l'orientation de la normale à la surface : la silhouette géométrique reste donc 
+figée sur le rayon R (5 rayons touchés dans les trois scénarios), même lorsque 
+l'éclairage local varie fortement entre SANS et RELIEF (jusqu'à 0.859 dans le scénario A).
+
+Ma phrase pour un artiste :
+Une carte de normales fait croire à la lumière que la surface est bosselée, 
+mais elle ne fera jamais dépasser un seul pixel au-delà du vrai bord de l'objet.

@@ -1,0 +1,22 @@
+Ce que mesure le cas favorable :
+Le scénario A correspond à un cas favorable où quatre matériaux différents 
+partagent le même nuanceur (0) et la même texture (5) : quel que soit l'ordre 
+de dessin, NUANCEURS et TEXTURES restent à 1, ce qui masque le coût réel des 
+commutations de programme et de texture dès que les matériaux n'appartiennent 
+plus à une même famille homogène.
+
+Ce que changent les familles :
+Dès que les matériaux se répartissent sur plusieurs nuanceurs et plusieurs 
+textures (scénarios B, C et D), l'ordre relatif des objets devient déterminant : 
+un tri par nuanceur regroupe les objets d'un même programme avant de changer de matériau, 
+réduisant par exemple dans le scénario C les changements de nuanceurs de 7 à 2 et ceux 
+de matériaux et textures de 7 à 4, tandis que la séparation MONDE puis INTERFACE évite 
+de mélanger les passes dans le scénario D.
+
+La cle de tri que je choisis :
+Pour une scène de cent matériaux, je garderais le tri par espace (MONDE puis INTERFACE), 
+puis par nuanceur, puis par matériau (en conservant l'ordre de soumission à égalité), car 
+le changement de nuanceur (programme GPU) est l'un des changements d'état les plus coûteux 
+du pipeline et regrouper les objets d'un même nuanceur permet de limiter drastiquement le 
+nombre de programmes activés tout en conservant une organisation lisible par matériau au 
+sein de chaque nuanceur.
